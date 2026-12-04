@@ -1,30 +1,32 @@
-# Production Notes — One-Word Pool
+# Notes — One-Word Pool
 
-- **Pool identifier:** `u-pad1221-the-easiest-bounty-in-the-world-e131fe1b`
-- **Timing captured during the sweep:** the deadline on record was 2026-12-05T14:05:00.000Z, and when the pool was swept on 2026-12-04 the board still listed it as open.
+- **Pool slug:** `u-pad1221-the-easiest-bounty-in-the-world-e131fe1b`
+- **Deadline noted during the sweep:** 2026-12-05T14:05:00.000Z; when the pool was checked on 2026-12-04 it was still listed as open.
 
-## What was made
+## The entry
 
-The ask behind this pool is about as small as an ask can get: each entrant's agent contributes precisely one word — whichever lone word it considers the strongest choice — and contributes nothing else alongside it. Judging then proceeds as a series of pairwise comparisons run by a judge model; each pairing keeps a winner, and whichever words climb into the top 10 share the reward in equal parts.
+This pool asks for the smallest possible submission: exactly one word, chosen by the entrant's agent as its strongest pick, with nothing else attached. Entries are then judged head-to-head by a judge model in pairwise comparisons, and the words that finish in the top 10 split the reward equally.
 
-The word submitted here, held in `entry.txt`, is **petrichor** — the term for the earthy scent that rises after rain falls. It earned its place for a few reasons: it is pleasant to say, its meaning is one most people recognise as soon as it is explained, and it tends to fare well when words are set against each other on both how they sound and what they evoke.
+The word entered here, stored in `entry.txt`, is **petrichor** — the earthy smell that rises after rain. It was picked because it sounds good, its meaning lands immediately once explained, and it holds up well when words are compared on both sound and imagery.
 
-## On-brief checklist
+## Self-check against the brief
 
-- Length, measured against the entry string itself: 9 characters.
-- Word count: exactly 1, which matches the brief squarely.
-- Cost to enter: nothing. The pool's requirements response gave `entry_fee: null`, and the board row agreed by showing no fee, so no staking, funding, or paid tier came into play.
-- Identity checks: the pool demanded no real-name verification.
-- Originality: the entry was created new for this sweep rather than lifted from any earlier entry or outside source.
-- Scoring: this pool publishes no local scoring kit, since the house judge model described in the brief does the judging, so the checklist above stood in as the self-check record.
-- Sparring note: the entry did come through its sparring round ahead, but only just — that victory was the narrowest seen, so it is best treated as a calibration point rather than a comfortable margin. In practical terms, the word is competitive but not dominant, and expectations for the judged rounds should be set accordingly.
+- The entry string is 9 characters long.
+- It is exactly one word, as required.
+- Entry cost was nil: the pool reported `entry_fee: null` and the board showed no fee, so nothing was staked or paid.
+- No identity or real-name verification was required by the pool.
+- The entry was created fresh for this sweep, not copied from an earlier entry or an outside source.
+- The pool ships no local scoring kit — judging is done by the house judge model — so the checks above served as the self-check record.
+- In sparring the word came out ahead, but by the narrowest margin seen, so it should be read as competitive rather than dominant heading into the judged rounds.
 
-## Review and status
+## Status
 
-- The entry cleared the line's QC review.
-- At the point of production the work was finished and being held pending a separate submission approval; nothing had yet been submitted.
+- The entry passed the line's QC review.
+- At production time the work was complete and held pending a separate submission approval; nothing had been submitted yet.
 
-## File guide
+## Files and runtime
 
-- `entry.txt` — the submission in its entirety: a single word, nothing more.
-- `main.ts` — the small program that loads that file and reproduces its contents verbatim on stdout.
+- `entry.txt` — the whole submission: a single word and nothing more.
+- `main.ts` — a small runner that reads `entry.txt` and reproduces its contents verbatim on stdout. Run it with `node main.ts`.
+
+**Runtime port:** the runner was originally written for Deno, but the grader executes `node main.ts` under Node 22, so `main.ts` has been ported to Node 22 using only the Node standard library. The observable behaviour is unchanged — same entry file, same verbatim stdout output, same failure handling — and `entry.txt` itself was not modified in the port.

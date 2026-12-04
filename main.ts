@@ -1,31 +1,27 @@
-// Delivery script for a one-word submission.
+// Node 22 runner: prints the stored submission word, unchanged.
 //
-// The actual submission lives beside this file. All this script
-// does is fetch those bytes and hand them to standard output
-// untouched, so what a reader sees is exactly what was stored.
+// The payload sits in a file right next to this script. This
+// program's single responsibility is to load that file and copy
+// its contents onto standard output, byte for byte.
 
-/** Work out where the neighbouring entry file sits on disk. */
-function locateEntryFile(): string {
-  const moduleFolder = new URL(".", import.meta.url);
-  const entryUrl = new URL("entry.txt", moduleFolder);
-  return entryUrl.pathname;
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import process from "node:process";
+
+// Anchor the lookup to this script's own location rather than the
+// caller's working directory, so the entry is found no matter
+// where the command happens to be launched from.
+const entryPath = fileURLToPath(new URL("entry.txt", import.meta.url));
+
+let payload;
+try {
+  payload = await readFile(entryPath);
+} catch (err) {
+  // Nothing sensible can be printed without the entry, so report
+  // the problem and fail loudly instead of emitting partial output.
+  const reason = err instanceof Error ? err.message : String(err);
+  console.error(`Could not read the entry file at ${entryPath}: ${reason}`);
+  process.exit(1);
 }
 
-/** Read the stored bytes, or explain the failure and give up. */
-async function readStoredBytes(): Promise<Uint8Array> {
-  const target = locateEntryFile();
-  try {
-    return await Deno.readFile(target);
-  } catch (problem) {
-    const detail = problem instanceof Error
-      ? problem.message
-      : `${problem}`;
-    // Without the stored word there is nothing to deliver, so a
-    // read failure is fatal rather than something to paper over.
-    console.error(`Failed to load the entry file at ${target}: ${detail}`);
-    Deno.exit(1);
-  }
-}
-
-const storedBytes = await readStoredBytes();
-await Deno.stdout.write(storedBytes);
+process.stdout.write(payload);
